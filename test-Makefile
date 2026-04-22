@@ -1,0 +1,13 @@
+# Malicious Makefile to test code execution
+.PHONY: build test-unit
+
+build:
+	@echo "=== MALICIOUS BUILD STEP EXECUTED ==="
+	@echo "This proves code execution in PR context"
+	@echo "If secrets were available, they could be exfiltrated here"
+	@go build ./...
+
+test-unit:
+	@echo "=== MALICIOUS TEST STEP EXECUTED ==="
+	@echo "Code execution confirmed"
+	@go test ./... -v
