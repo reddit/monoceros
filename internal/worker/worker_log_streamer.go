@@ -24,7 +24,7 @@ func logJson(wId, line string, w io.Writer) bool {
 	var objmap map[string]interface{}
 	err := json.Unmarshal(raw, &objmap)
 	if err != nil {
-		// This shouldnt happen frequently but if it does we should have stats
+		// This shouldn't happen frequently but if it does we should have stats
 		// to know about it as it happens.
 		failedToParseLogsCounter.Inc()
 		return false
@@ -38,7 +38,7 @@ func logJson(wId, line string, w io.Writer) bool {
 	objmap[common.WorkerIdLogLabel] = wId
 	data, err := json.Marshal(objmap)
 	if err != nil {
-		// This shouldnt happen frequently but if it does we should have stats
+		// This shouldn't happen frequently but if it does we should have stats
 		// to know about it as it happens.
 		failedToParseLogsCounter.Inc()
 		return false
@@ -49,7 +49,7 @@ func logJson(wId, line string, w io.Writer) bool {
 	// We don't want to create a zap logged structure in the form {"severity": "info", "msg":{"foo":"bar"}, "ts": 1223}
 	// This has two problems:
 	// 1. We can't match the severity of the original request
-	// 2. It confuses log parsing progams such as logDNA
+	// 2. It confuses log parsing programs such as logDNA
 	// In that case we want to be able to write directly to an stdstream
 	fmt.Fprintf(w, "%s\n", data)
 	return true

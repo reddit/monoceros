@@ -11,7 +11,7 @@ import (
 
 const proxyDefaultSignalTimeoutSec = 10
 
-// Load-balancing algorithms suported by Envoy.
+// Load-balancing algorithms supported by Envoy.
 const (
 	lbAlgorithmRoundRobin       = "ROUND_ROBIN"
 	lbAlgorithmLeastRequest     = "LEAST_REQUEST"
@@ -39,7 +39,7 @@ type ServerConfig struct {
 	// Load balance algorithm as supported by the proxy (envoy).
 	// Defaults to `ROUND_ROBIN`.
 	// envoyproxy.io/docs/envoy/latest/api-v3/config/cluster/v3/cluster.proto#enum-config-cluster-v3-cluster-lbpolicy
-	// supports a bunch of algorithms he way the config is implemented we are limited to:
+	// supports a bunch of algorithms the way the config is implemented we are limited to:
 	// `ROUND_ROBIN`, `LEAST_REQUEST` and `RANDOM`
 	LoadBalanceAlgorithm *string `yaml:"load_balancer_algorithm"`
 	// Path prefix
