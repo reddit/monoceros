@@ -125,7 +125,7 @@ func (s *Supervisor) Run(ctx context.Context, cancel context.CancelFunc) error {
 		return nil
 	}
 
-	// Read from events until all process are done
+	// Read from events until all processes are done
 	// TODO(monocerosdev): we should be respectful of the workers but the supervisor should not hang in case of a bug
 	// so we should make sure at some point that we eventually return even if the pools have not drained
 	for terminatedProcesses != totalProcesses {
@@ -171,12 +171,12 @@ func (s *Supervisor) createAndPreparePools() (map[string]WorkerPoolInfo, int, er
 		}
 		pool, err := worker.NewWorkerPool(w, s.ch, s.logger, s.newWorkerFunc)
 		if err != nil {
-			// We generate these erors ourselves so we dont need to decorate them
+			// We generate these errors ourselves so we don't need to decorate them
 			return nil, totalProcesses, err
 		}
 		err = pool.PrepareWorkers(s.cmdOptions)
 		if err != nil {
-			// We generate these erors ourselves so we dont need to decorate them
+			// We generate these errors ourselves so we don't need to decorate them
 			return nil, totalProcesses, err
 		}
 
@@ -237,7 +237,7 @@ func (s *Supervisor) handleProcessEnd(e worker.SupervisorEvent) error {
 	// TODO(monocerosdev): This blocks the entire for select statement here which can be bad potentially.
 	// But I am not sure if this matters in practice.
 	// Since `e.eventType == ProcessEnd` we have already received the event that the process has terminated
-	// So while we block there is no-one on the other side than can makes wait indefinitely
+	// So while we block there is no-one on the other side that can make us wait indefinitely
 	// we just need to empty the stdout/stderr buffers
 
 	err := s.pools[e.Pool].pool.WaitForWorkerToCleanBuffer(e.Id)

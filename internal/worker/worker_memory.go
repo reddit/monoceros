@@ -26,7 +26,7 @@ type InMemoryWorker struct {
 	// Status is updated by multiple coroutines so it needs to be
 	// protected by a lock. The rest of the state variables are
 	// set when the struct is init and then they are Read only so
-	// they dont need locks.
+	// they don't need locks.
 	status ProcessStatus
 
 	// These variables are exposed so we could tinker with the

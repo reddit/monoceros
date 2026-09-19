@@ -9,7 +9,7 @@ import (
 
 type LimitsConfig struct {
 	Memory int `yaml:"memory"`
-	// Lifespan is the maxium duration the worker should stay
+	// Lifespan is the maximum duration the worker should stay
 	// alive before the limit is hit
 	Lifespan time.Duration `yaml:"lifespan"`
 	// JitterRatio is a float number from [0-1] that
@@ -31,7 +31,7 @@ type WorkerConfig struct {
 	// after that a SIGKILL is sent to the process
 	SignalTimeout time.Duration `yaml:"signal_timeout"`
 	// MaxRestarts defines the maximum number of restarts allowed by the workers
-	// If a process is crashing aggresively there is no point in restarting it.
+	// If a process is crashing aggressively there is no point in restarting it.
 	MaxRestarts int `yaml:"max_restarts"`
 	// Configuration of the limiters
 	Limits *LimitsConfig `yaml:"limits"`

@@ -101,7 +101,7 @@ func (e *EnvoyConfigGenerator) getWriterOrDefault(c EnvoyConfigType) (io.Writer,
 func (e *EnvoyConfigGenerator) RenderClustersToWriter(opt EnvoyClusterOpt) error {
 	t := template.Must(template.New("envoy_clusters").Parse(envoyClusterConfigTemplate))
 	if t == nil {
-		return fmt.Errorf("Template envoy_clusters can not be initiliased")
+		return fmt.Errorf("Template envoy_clusters can not be initialised")
 	}
 
 	wr, err := e.getWriterOrDefault(Cluster)
@@ -120,7 +120,7 @@ func (e *EnvoyConfigGenerator) RenderClustersToWriter(opt EnvoyClusterOpt) error
 func (e *EnvoyConfigGenerator) RenderListenersToWriter(opt EnvoyListenerOpt) error {
 	t := template.Must(template.New("envoy_listeners").Parse(envoyListenersConfigTemplate))
 	if t == nil {
-		return fmt.Errorf("Template envoy_listeners can not be initiliased")
+		return fmt.Errorf("Template envoy_listeners can not be initialised")
 	}
 
 	wr, err := e.getWriterOrDefault(Listener)
@@ -139,7 +139,7 @@ func (e *EnvoyConfigGenerator) RenderListenersToWriter(opt EnvoyListenerOpt) err
 func (e *EnvoyConfigGenerator) RenderBootstrapConfig(opt EnvoyBootstrapOpt) error {
 	t := template.Must(template.New("envoy_starting_config").Parse(envoyStartingConfigTemplate))
 	if t == nil {
-		return fmt.Errorf("Template envoy_starting_config can not be initiliased")
+		return fmt.Errorf("Template envoy_starting_config can not be initialised")
 	}
 
 	wr, err := e.getWriterOrDefault(Bootstrap)
